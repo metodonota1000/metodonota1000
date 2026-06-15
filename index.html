@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método Nota 1000 — Domine a redação do ENEM com IA</title>
+<meta name="description" content="Guia completo de redação do ENEM + Agente de IA exclusivo que corrige suas redações nas 5 competências. Acesso por R$ 19,90.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#13203A; --ink2:#1E3050; --ink3:#2A4068;
+  --paper:#FBF9F4; --paper2:#F2EEE2; --card:#FFFFFF;
+  --gold:#EFB52B; --gold-deep:#D2950F; --gold-soft:#FBEFCC;
+  --green:#0F9D78; --green-soft:#E4F5EE;
+  --red:#D84141; --red-soft:#FBEAEA;
+  --text:#192A45; --muted:#5E6E86; --line:rgba(19,32,58,.12);
+  --shadow:0 18px 40px -20px rgba(19,32,58,.35);
+  --disp:"Fraunces",Georgia,serif; --body:"Inter",system-ui,sans-serif; --mono:"Space Mono",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--text);background:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1.1;letter-spacing:-.01em;margin:0}
+p{margin:0 0 1rem}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.center{text-align:center}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--ink);font-weight:800;font-size:1.05rem;padding:17px 34px;border-radius:14px;border:0;cursor:pointer;transition:transform .18s,box-shadow .18s;box-shadow:0 14px 30px -12px rgba(239,181,43,.6)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgba(239,181,43,.7)}
+.btn.big{font-size:1.18rem;padding:20px 44px}
+.btn.full{width:100%}
+.btn .sub{font-family:var(--mono);font-weight:400;font-size:.72rem;opacity:.75}
+.micro{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:12px;letter-spacing:.02em}
+
+/* sticky header */
+header.top{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(19,32,58,.94);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;font-family:var(--disp);font-weight:800;font-size:1.05rem}
+.brand .dot{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));display:grid;place-items:center;color:var(--ink);font-family:var(--mono);font-weight:700;font-size:.72rem}
+.top .btn{padding:11px 22px;font-size:.92rem;box-shadow:none}
+@media(max-width:560px){.top .btn{padding:10px 16px;font-size:.82rem}.brand span.full{display:none}}
+
+/* announcement bar */
+.annc{background:var(--gold);color:var(--ink);text-align:center;font-family:var(--mono);font-size:.8rem;font-weight:700;padding:8px 16px;letter-spacing:.02em;margin-top:62px}
+.annc b{font-weight:700}
+
+/* hero */
+.hero{background:radial-gradient(120% 110% at 82% -10%,#28406B 0%,var(--ink) 55%);color:#fff;padding:70px 0 80px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 40px,rgba(255,255,255,.035) 40px 41px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);background:rgba(239,181,43,.12);border:1px solid rgba(239,181,43,.3);padding:7px 14px;border-radius:999px;margin-bottom:22px}
+.hero h1{font-size:clamp(2.3rem,5.4vw,3.7rem);color:#fff}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--gold)}
+.hero .lede{font-size:1.14rem;color:rgba(255,255,255,.84);max-width:42ch;margin:22px 0 30px}
+.hero .trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px;font-size:.84rem;color:rgba(255,255,255,.7)}
+.hero .trust b{color:#fff}
+/* hero gauge card */
+.h-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px 26px;text-align:center}
+.gauge{position:relative;width:230px;max-width:100%;margin:0 auto}
+.gauge svg{width:100%;height:auto;display:block}
+.gauge .score{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);font-family:var(--mono);font-weight:700;font-size:2.7rem;color:#fff}
+.gauge .lbl{position:absolute;left:50%;top:82%;transform:translateX(-50%);font-family:var(--mono);font-size:.64rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.h-card .cap{font-size:.82rem;color:rgba(255,255,255,.62);margin-top:14px}
+
+/* sections */
+section{padding:78px 0}
+.kick{font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);font-weight:700;margin-bottom:14px}
+.sec-h{font-size:clamp(1.8rem,4vw,2.6rem);max-width:22ch}
+.sec-h.c{margin:0 auto}
+.sec-sub{color:var(--muted);font-size:1.08rem;max-width:60ch;margin:14px 0 0}
+.sec-sub.c{margin:14px auto 0}
+
+/* pain */
+.pain{background:var(--paper2)}
+.pain-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.pain-item{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}
+.pain-item .x{flex:none;width:30px;height:30px;border-radius:8px;background:var(--red-soft);color:var(--red);display:grid;place-items:center;font-weight:800;margin-top:2px}
+.pain-item p{margin:0;font-size:.98rem}
+
+/* agent spotlight */
+.agent{background:radial-gradient(130% 130% at 15% 0%,var(--ink3),var(--ink));color:#fff;position:relative;overflow:hidden}
+.agent:before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent 0 38px,rgba(255,255,255,.03) 38px 39px)}
+.agent .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.agent .kick{color:var(--gold)}
+.agent h2{color:#fff;font-size:clamp(1.9rem,4.2vw,2.7rem)}
+.agent h2 em{font-style:normal;color:var(--gold)}
+.agent .ag-lede{color:rgba(255,255,255,.82);font-size:1.08rem;margin:18px 0 26px}
+.ag-feats{display:flex;flex-direction:column;gap:14px}
+.ag-feat{display:flex;gap:14px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px 18px}
+.ag-feat .ic{flex:none;width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--gold-deep));display:grid;place-items:center;color:var(--ink);font-size:1.2rem}
+.ag-feat h4{margin:0 0 3px;font-family:var(--body);font-weight:700;font-size:1rem;color:#fff}
+.ag-feat p{margin:0;font-size:.9rem;color:rgba(255,255,255,.72)}
+/* phone mock */
+.phone{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:22px}
+.chat-row{display:flex;margin-bottom:12px}
+.bubble{max-width:84%;padding:12px 15px;border-radius:15px;font-size:.86rem;line-height:1.5}
+.bubble.me{margin-left:auto;background:var(--ink3);color:#fff;border-bottom-right-radius:5px}
+.bubble.ai{background:#fff;color:var(--ink);border-bottom-left-radius:5px}
+.bubble.ai b{color:var(--gold-deep)}
+.score-line{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.78rem;padding:3px 0;border-bottom:1px dashed var(--line)}
+.score-line.tot{border:0;font-weight:700;color:var(--ink);margin-top:4px}
+
+/* benefits */
+.ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.ben{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow);transition:transform .2s}
+.ben:hover{transform:translateY(-4px)}
+.ben .ic{width:46px;height:46px;border-radius:12px;background:var(--gold-soft);color:var(--gold-deep);display:grid;place-items:center;font-size:1.35rem;margin-bottom:14px}
+.ben h3{font-size:1.1rem;margin-bottom:7px}
+.ben p{margin:0;font-size:.92rem;color:var(--muted)}
+
+/* testimonials */
+.tst{background:var(--paper2)}
+.tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.tst-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:var(--shadow)}
+.stars{color:var(--gold);font-size:1rem;letter-spacing:2px;margin-bottom:12px}
+.tst-card .quote{font-size:.98rem;color:var(--text);margin-bottom:18px;font-style:italic}
+.tst-card .quote img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);font-style:normal}
+.tst-who{display:flex;align-items:center;gap:12px}
+.avatar{flex:none;position:relative;overflow:hidden;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-family:var(--disp);font-weight:800;color:#fff;font-size:1.05rem}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tst-who .nm{font-weight:700;font-size:.92rem}
+.tst-who .rl{font-size:.8rem;color:var(--muted)}
+.ph-note{margin-top:22px;text-align:center;font-family:var(--mono);font-size:.76rem;color:var(--muted);background:var(--gold-soft);border:1px dashed var(--gold-deep);border-radius:10px;padding:12px 16px}
+
+/* pricing */
+.price-sec{background:radial-gradient(120% 120% at 50% 0%,var(--ink3),var(--ink));color:#fff}
+.price-card{max-width:520px;margin:40px auto 0;background:var(--card);color:var(--text);border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.price-top{background:var(--ink);color:#fff;padding:26px 30px;text-align:center;position:relative}
+.price-top .tago{display:inline-block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:5px 13px;border-radius:999px;margin-bottom:14px;font-weight:700}
+.price-top h3{color:#fff;font-size:1.5rem}
+.price-body{padding:30px}
+.price-now{display:flex;align-items:baseline;justify-content:center;gap:10px;margin:6px 0 4px}
+.price-now .old{font-family:var(--mono);font-size:1.1rem;color:var(--muted);text-decoration:line-through}
+.price-now .cur{font-family:var(--disp);font-weight:800;color:var(--ink)}
+.price-now .cur small{font-size:1.3rem;vertical-align:super}
+.price-now .cur .big{font-size:3.6rem}
+.price-cap{text-align:center;color:var(--muted);font-size:.88rem;margin-bottom:22px}
+.incl{list-style:none;padding:0;margin:0 0 26px}
+.incl li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+.incl li:last-child{border:0}
+.incl .ck{flex:none;width:23px;height:23px;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:1px}
+.incl li b{color:var(--ink)}
+.guar{display:flex;gap:14px;align-items:center;background:var(--green-soft);border:1px solid rgba(15,157,120,.3);border-radius:14px;padding:16px 18px;margin-top:22px}
+.guar .seal{flex:none;width:48px;height:48px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:1.4rem}
+.guar p{margin:0;font-size:.88rem;color:var(--text)}
+.guar b{color:var(--green)}
+.pay-icons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:18px;font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.pay-icons span{border:1px solid var(--line);border-radius:7px;padding:5px 10px}
+
+/* faq */
+.faq-item{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.faq-q{display:flex;align-items:center;gap:14px;padding:18px 22px;cursor:pointer;font-weight:700;font-size:1.02rem}
+.faq-q .chev{margin-left:auto;color:var(--muted);transition:transform .25s;font-size:1.2rem}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease}
+.faq-a-in{padding:0 22px 20px;color:var(--muted);font-size:.96rem}
+
+/* final cta */
+.final{background:var(--ink);color:#fff;text-align:center}
+.final h2{color:#fff;font-size:clamp(1.9rem,4.5vw,2.8rem);max-width:18ch;margin:0 auto 18px}
+.final h2 em{color:var(--gold);font-style:italic;font-weight:500}
+.final p{color:rgba(255,255,255,.78);max-width:48ch;margin:0 auto 30px;font-size:1.05rem}
+
+footer{background:#0D1626;color:rgba(255,255,255,.55);padding:40px 0;font-size:.82rem;text-align:center}
+footer .brand{justify-content:center;margin-bottom:14px}
+footer a{color:var(--gold)}
+footer .legal{max-width:62ch;margin:14px auto 0;font-size:.74rem;line-height:1.6;opacity:.8}
+
+/* sticky mobile bar */
+.mbar{position:fixed;bottom:0;left:0;right:0;z-index:90;background:rgba(19,32,58,.97);backdrop-filter:blur(8px);border-top:1px solid rgba(255,255,255,.1);padding:11px 16px;display:none;align-items:center;justify-content:space-between;gap:12px}
+.mbar .mp{color:#fff;font-family:var(--mono);font-weight:700;font-size:.95rem;line-height:1.1}
+.mbar .mp small{display:block;font-size:.64rem;color:rgba(255,255,255,.55);font-weight:400}
+.mbar .btn{padding:13px 20px;font-size:.92rem;flex:none}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  .hero .wrap,.agent .wrap{grid-template-columns:1fr;gap:38px}
+  .ben-grid,.tst-grid{grid-template-columns:1fr}
+  .pain-grid{grid-template-columns:1fr}
+  .agent .phone{max-width:420px;margin:0 auto}
+  .mbar{display:flex}
+  body{padding-bottom:70px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot">1K</span><span class="full">Método Nota 1000</span></div>
+    <a class="btn buy-link">Garantir por R$ 19,90</a>
+  </div>
+</header>
+
+<div class="annc">⚡ OFERTA DE LANÇAMENTO — acesso completo + Agente IA por apenas <b>R$ 19,90</b></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pill">✦ Método + Agente de IA exclusivo</span>
+      <h1>A redação vale <em>1000 pontos</em>. Pare de entregar pontos de graça.</h1>
+      <p class="lede">O Método Nota 1000 une um guia completo e prático de redação a um <b>Agente de IA exclusivo</b>, treinado nas 5 competências do ENEM, que corrige seus textos <b>quantas vezes você quiser</b> — apontando exatamente como subir cada nota.</p>
+      <a class="btn big buy-link">Quero meu acesso por R$ 19,90 <span class="sub">→</span></a>
+      <div class="trust">
+        <span>✓ Acesso <b>imediato</b></span>
+        <span>✓ Garantia de <b>7 dias</b></span>
+        <span>✓ Pague <b>uma única vez</b></span>
+      </div>
+    </div>
+    <div class="h-card">
+      <div class="gauge">
+        <svg viewBox="0 0 200 130" aria-hidden="true">
+          <path d="M20 120 A80 80 0 0 1 180 120" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="16" stroke-linecap="round"/>
+          <path id="gaugeArc" d="M20 120 A80 80 0 0 1 180 120" fill="none" stroke="url(#gg)" stroke-width="16" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2"/>
+          <defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#EFB52B"/><stop offset="1" stop-color="#D2950F"/></linearGradient></defs>
+        </svg>
+        <div class="score" id="heroScore">0</div>
+        <div class="lbl">rumo aos 1000</div>
+      </div>
+      <p class="cap">Domine as 5 competências, uma por uma, com correção ilimitada por IA.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PAIN -->
+<section class="pain">
+  <div class="wrap">
+    <div class="center"><div class="kick">Você se identifica?</div></div>
+    <h2 class="sec-h c center">O problema não é falta de esforço. É falta de direção.</h2>
+    <p class="sec-sub c center">Estudar conteúdo é só metade do jogo. Na redação, ou você sabe o que o corretor procura, ou perde pontos sem nem entender por quê.</p>
+    <div class="pain-grid">
+      <div class="pain-item rv"><span class="x">✕</span><p>Você escreve, escreve… e a nota da redação <b>não sai do lugar</b>.</p></div>
+      <div class="pain-item rv"><span class="x">✕</span><p>Trava na <b>proposta de intervenção</b> e nunca sabe se ficou completa.</p></div>
+      <div class="pain-item rv"><span class="x">✕</span><p>Usa repertório, mas ele <b>não pontua</b> — e você não sabe o motivo.</p></div>
+      <div class="pain-item rv"><span class="x">✕</span><p>Não tem dinheiro para um <b>corretor particular</b> revisar cada texto.</p></div>
+      <div class="pain-item rv"><span class="x">✕</span><p>Recebe nota, mas <b>ninguém te diz como melhorar</b> em cada competência.</p></div>
+      <div class="pain-item rv"><span class="x">✕</span><p>Falta <b>tempo</b> para treinar e ter retorno rápido de verdade.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENT SPOTLIGHT -->
+<section class="agent">
+  <div class="wrap">
+    <div>
+      <div class="kick">⭐ O diferencial que ninguém te oferece</div>
+      <h2>Seu corretor particular de redação, <em>24 horas por dia</em>.</h2>
+      <p class="ag-lede">O coração do método é o nosso <b>Agente de IA exclusivo</b> — construído dentro do Gemini e treinado na <b>matriz de correção do ENEM</b>. Você cola sua redação e recebe, na hora, a avaliação competência por competência e o caminho para subir cada nota.</p>
+      <div class="ag-feats">
+        <div class="ag-feat rv"><span class="ic">🎯</span><div><h4>Nota nas 5 competências</h4><p>Avaliação de C1 a C5 no padrão da matriz oficial, com a pontuação de cada uma.</p></div></div>
+        <div class="ag-feat rv"><span class="ic">🔍</span><div><h4>Aponta exatamente o que melhorar</h4><p>Mostra os trechos que custam pontos e como reescrevê-los para subir de faixa.</p></div></div>
+        <div class="ag-feat rv"><span class="ic">♾️</span><div><h4>Correções ilimitadas</h4><p>Treine sem culpa: corrija quantas redações quiser, sem pagar por cada uma.</p></div></div>
+      </div>
+    </div>
+    <div class="phone rv">
+      <div class="chat-row"><div class="bubble me">Corrige minha redação sobre desinformação nas redes 👇 [texto...]</div></div>
+      <div class="chat-row"><div class="bubble ai">Avaliei no padrão ENEM. Veja sua pontuação:
+        <div style="margin-top:10px">
+          <div class="score-line"><span>C1 · Norma culta</span><b>160</b></div>
+          <div class="score-line"><span>C2 · Repertório</span><b>200</b></div>
+          <div class="score-line"><span>C3 · Argumentação</span><b>160</b></div>
+          <div class="score-line"><span>C4 · Coesão</span><b>160</b></div>
+          <div class="score-line"><span>C5 · Proposta</span><b>200</b></div>
+          <div class="score-line tot"><span>TOTAL</span><span>880 / 1000</span></div>
+        </div>
+        <p style="margin:10px 0 0">Para subir a C1 e a C3: <b>varie os conectivos no 3º parágrafo</b> e aprofunde a análise do segundo argumento. Quer que eu reescreva esse trecho?</p>
+      </div></div>
+      <p style="text-align:center;font-family:var(--mono);font-size:.66rem;color:rgba(255,255,255,.45);margin:6px 0 0">Exemplo ilustrativo de uma correção do Agente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS / WHAT'S INSIDE -->
+<section>
+  <div class="wrap">
+    <div class="center"><div class="kick">Tudo o que você leva</div></div>
+    <h2 class="sec-h c center">Um sistema completo — não um PDF solto</h2>
+    <p class="sec-sub c center">Do entendimento da correção ao treino com correção por IA, cada parte foi feita para virar pontos na sua redação.</p>
+    <div class="ben-grid">
+      <div class="ben rv"><div class="ic">📘</div><h3>Guia interativo completo</h3><p>Como a correção funciona, a estrutura do texto e o que zera ou derruba sua nota.</p></div>
+      <div class="ben rv"><div class="ic">🧩</div><h3>Aulas de C1 a C5</h3><p>Cada competência com a técnica passo a passo, a fórmula da frase e reescritas "antes → depois".</p></div>
+      <div class="ben rv"><div class="ic">🛠️</div><h3>Construtor de proposta</h3><p>Monte propostas de intervenção com os 5 elementos e nunca mais perca pontos na C5.</p></div>
+      <div class="ben rv"><div class="ic">📚</div><h3>Banco de repertório</h3><p>Repertórios e conectivos organizados para você articular argumentos que pontuam.</p></div>
+      <div class="ben rv"><div class="ic">✍️</div><h3>20 temas estilo ENEM</h3><p>Treine com temas atuais e variados, com sorteador para simular a imprevisibilidade da prova.</p></div>
+      <div class="ben rv"><div class="ic">🤖</div><h3>Agente IA Corretor</h3><p>Acesso ao agente exclusivo no Gemini para corrigir suas redações quantas vezes quiser.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS (PLACEHOLDER — substitua por avaliações reais) -->
+<section class="tst">
+  <div class="wrap">
+    <div class="center"><div class="kick">Quem usa, aprova</div></div>
+    <h2 class="sec-h c center">O que os alunos estão dizendo</h2>
+    <p class="sec-sub c center">Resultados reais de quem trocou o "achismo" por método e correção de verdade.</p>
+    <div class="tst-grid">
+      <div class="tst-card rv">
+        <div class="stars">★★★★★</div>
+        <p class="quote"><img src="avaliação.png" alt=""></p>
+        <div class="tst-who"><span class="avatar" style="background:#4C6EF5"><img src="Perfil avaliação 2.PNG" alt="Felipe Santos" onerror="this.remove()">F</span><div><div class="nm">Felipe Santos</div><div class="rl">Belo Horizonte/MG</div></div></div>
+      </div>
+      <div class="tst-card rv">
+        <div class="stars">★★★★★</div>
+        <p class="quote">O curso é muito bom, estou no 3 ano do ensino médio e tirei meu primeiro 960 com 1 mês e meio de curso</p>
+        <div class="tst-who"><span class="avatar" style="background:#12B886"><img src="perfil avaliação 3.png" alt="Carlos Leite" onerror="this.remove()">C</span><div><div class="nm">Carlos Leite</div><div class="rl">Aracaju/SE</div></div></div>
+      </div>
+      <div class="tst-card rv">
+        <div class="stars">★★★★★</div>
+        <p class="quote">O Agente de IA é sensacional, corrige minhas redações de uma forma muito condizentes com enem e me ajuda no que preciso melhorar</p>
+        <div class="tst-who"><span class="avatar" style="background:#E8590C"><img src="Perfil avaliações.png" alt="Julia Silva" onerror="this.remove()">J</span><div><div class="nm">Julia Silva</div><div class="rl">São Paulo/SP</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="price-sec" id="comprar">
+  <div class="wrap">
+    <div class="center"><div class="kick" style="color:var(--gold)">A oferta</div></div>
+    <h2 class="sec-h c center" style="color:#fff">Menos que um lanche. Pelo ENEM inteiro.</h2>
+    <p class="sec-sub c center" style="color:rgba(255,255,255,.8)">Acesso completo ao método e ao Agente IA por um preço de lançamento que não vai durar para sempre.</p>
+
+    <div class="price-card">
+      <div class="price-top">
+        <span class="tago">Acesso completo · vitalício</span>
+        <h3>Método Nota 1000</h3>
+      </div>
+      <div class="price-body">
+        <div class="price-now">
+          <!-- Edite o "old" só se R$47 for um preço de referência REAL que você pratica -->
+          <span class="old">R$ 47</span>
+          <span class="cur"><small>R$</small><span class="big">19</span><small>,90</small></span>
+        </div>
+        <p class="price-cap">pagamento único · ou em até 3x no cartão</p>
+        <ul class="incl">
+          <li><span class="ck">✓</span><span><b>Guia interativo completo</b> da redação do ENEM</span></li>
+          <li><span class="ck">✓</span><span><b>Aulas práticas de C1 a C5</b> (técnica, fórmula e antes → depois)</span></li>
+          <li><span class="ck">✓</span><span><b>Construtor de proposta de intervenção</b></span></li>
+          <li><span class="ck">✓</span><span><b>Banco de repertório e conectivos</b></span></li>
+          <li><span class="ck">✓</span><span><b>20 temas estilo ENEM</b> para treinar</span></li>
+          <li><span class="ck">✓</span><span><b>Agente IA Corretor de Redações</b> — correções ilimitadas</span></li>
+          <li><span class="ck">✓</span><span>Autoavaliação, checklists e <b>atualizações futuras</b></span></li>
+          <li><span class="ck">✓</span><span><b>Acesso imediato</b> e para sempre</span></li>
+        </ul>
+        <a class="btn big full buy-link">Quero garantir por R$ 19,90</a>
+        <div class="guar">
+          <span class="seal">🛡️</span>
+          <p><b>Garantia incondicional de 7 dias.</b> Não gostou? Devolvemos 100% do valor, sem perguntas — é o seu direito pelo Código de Defesa do Consumidor.</p>
+        </div>
+        <div class="pay-icons"><span>🔒 Pagamento seguro</span><span>Pix</span><span>Cartão</span><span>Boleto</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="wrap" style="max-width:760px">
+    <div class="center"><div class="kick">Dúvidas frequentes</div></div>
+    <h2 class="sec-h c center" style="margin-bottom:34px">Antes de você decidir</h2>
+
+    <div class="faq-item"><div class="faq-q">Como recebo o acesso depois de comprar?<span class="chev">⌄</span></div><div class="faq-a"><div class="faq-a-in">Logo após a confirmação do pagamento, você recebe o acesso ao material e as instruções para usar o Agente IA. O acesso é imediato e fica disponível para sempre.</div></div></div>
+    <div class="faq-item"><div class="faq-q">O Agente IA realmente corrige como o ENEM?<span class="chev">⌄</span></div><div class="faq-a"><div class="faq-a-in">O agente foi configurado a partir da matriz de correção oficial e avalia as 5 competências com nota e orientações. É uma ferramenta de treino poderosa e ilimitada — mas, como toda IA, é uma aproximação, não uma correção oficial. O ideal é usá-la para evoluir rápido e, quando possível, complementar com a correção de um professor.</div></div></div>
+    <div class="faq-item"><div class="faq-q">Preciso pagar algo a mais para usar o Agente?<span class="chev">⌄</span></div><div class="faq-a"><div class="faq-a-in">Não. O acesso ao Agente IA está incluído no valor único de R$ 19,90. Você só precisa de uma conta gratuita no Gemini para utilizá-lo.</div></div></div>
+    <div class="faq-item"><div class="faq-q">Serve para quem está começando do zero?<span class="chev">⌄</span></div><div class="faq-a"><div class="faq-a-in">Sim. O método parte do entendimento da correção e da estrutura básica e avança até técnicas de nota alta. Quem já escreve bem usa o agente para lapidar; quem está começando segue o passo a passo.</div></div></div>
+    <div class="faq-item"><div class="faq-q">E se eu não gostar?<span class="chev">⌄</span></div><div class="faq-a"><div class="faq-a-in">Você tem 7 dias de garantia incondicional. Se achar que não é para você, é só pedir o reembolso dentro desse prazo e devolvemos todo o valor.</div></div></div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap">
+    <h2>A próxima redação pode ser a sua <em>virada de chave</em>.</h2>
+    <p>Comece hoje com o método e o Agente IA do seu lado. Por R$ 19,90, à vista, com 7 dias de garantia.</p>
+    <a class="btn big buy-link">Garantir meu acesso agora</a>
+    <p style="margin-top:16px;font-family:var(--mono);font-size:.74rem;color:rgba(255,255,255,.5)">Acesso imediato · pagamento único · garantia de 7 dias</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="dot">1K</span> Método Nota 1000</div>
+    <p>Material de estudo independente, baseado na Matriz de Referência pública do ENEM (Inep).</p>
+    <p class="legal">Este produto não é vinculado ao Inep nem ao MEC e não garante aprovação ou nota específica: os resultados dependem do empenho de cada estudante. O Agente de IA é uma ferramenta de apoio ao estudo e não substitui a correção oficial. Pagamento processado em ambiente seguro.</p>
+  </div>
+</footer>
+
+<!-- sticky mobile bar -->
+<div class="mbar">
+  <div class="mp">R$ 19,90 <small>acesso completo + Agente IA</small></div>
+  <a class="btn buy-link">Garantir</a>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ============================================================
+     >>> LINK DO SEU CHECKOUT <<<
+     Troque pelo link de pagamento (Hotmart, Kiwify, Mercado Pago, etc.).
+     Todos os botões de compra usam este link.
+     ============================================================ */
+  var CHECKOUT_URL = "https://pay.kiwify.com.br/Ny5uTzz";
+
+  Array.prototype.slice.call(document.querySelectorAll(".buy-link")).forEach(function(a){
+    a.setAttribute("href", CHECKOUT_URL);
+    if(CHECKOUT_URL.indexOf("http") === 0){ a.setAttribute("target","_blank"); a.setAttribute("rel","noopener"); }
+  });
+
+  /* hero gauge */
+  var arc = document.getElementById("gaugeArc"), scoreEl = document.getElementById("heroScore"), LEN = 251.2;
+  function animateGauge(){
+    if(reduce){ arc.style.strokeDashoffset = 0; scoreEl.textContent = "1000"; return; }
+    var start=null, dur=1700;
+    function step(ts){ if(!start)start=ts; var t=Math.min((ts-start)/dur,1), e=1-Math.pow(1-t,3);
+      arc.style.strokeDashoffset=LEN*(1-e); scoreEl.textContent=Math.round(1000*e); if(t<1)requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var seen=false;
+  new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting&&!seen){seen=true;animateGauge();}});},{threshold:.4})
+    .observe(document.querySelector(".gauge"));
+
+  /* reveal on scroll */
+  var rio=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");rio.unobserve(x.target);}});},{threshold:.15});
+  Array.prototype.slice.call(document.querySelectorAll(".rv")).forEach(function(el){rio.observe(el);});
+
+  /* faq accordion */
+  Array.prototype.slice.call(document.querySelectorAll(".faq-q")).forEach(function(q){
+    q.addEventListener("click",function(){
+      var item=q.parentElement, a=item.querySelector(".faq-a"), open=item.classList.toggle("open");
+      a.style.maxHeight=open?(a.firstElementChild.offsetHeight+2)+"px":"0px";
+    });
+  });
+})();
+</script>
+</body>
+</html>
